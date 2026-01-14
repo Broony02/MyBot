@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'Rubik', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Discord/Gaming Dark Theme */
+  --background: 223 7% 20%;      /* #313338 */
+  --foreground: 210 10% 93%;     /* #DBDEE1 */
+  
+  --card: 220 7% 18%;            /* #2B2D31 */
+  --card-foreground: 210 10% 93%;
+  
+  --popover: 220 7% 18%;
+  --popover-foreground: 210 10% 93%;
+  
+  --primary: 235 86% 65%;        /* #5865F2 (Blurple) */
+  --primary-foreground: 210 40% 98%;
+  
+  --secondary: 223 7% 20%;
+  --secondary-foreground: 210 10% 93%;
+  
+  --muted: 217 8% 15%;           /* #232428 */
+  --muted-foreground: 215 9% 60%; /* #949BA4 */
+  
+  --accent: 235 86% 65%;
+  --accent-foreground: 210 40% 98%;
+  
+  --destructive: 359 87% 60%;    /* #DA373C */
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 216 7% 14%;          /* #1E1F22 */
+  --input: 216 7% 14%;
+  --ring: 235 86% 65%;
+  
+  --radius: 0.5rem;
+  
+  --channel-bg: 220 7% 18%;      /* #2B2D31 */
+  --chat-bg: 223 7% 20%;         /* #313338 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+  
+  /* Custom Scrollbar for that gaming app feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#2B2D31] rounded-full;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#1A1B1E] rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-black/40;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-card/95 backdrop-blur-sm border border-white/5 shadow-xl;
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(88, 101, 242, 0.5);
+}
